@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Endereço</title>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+  <div class="main-content-wrapper"> <!-- Novo wrapper -->
+    <h1>Cadastro de Endereço</h1>
+    <form id="cadastroForm">
+      <label for="cep">CEP:</label>
+      <input type="text" id="cep" name="cep" maxlength="8" required>
+      <span id="cepErro" class="erro"></span><br><br>
+
+      <label for="rua">Rua:</label>
+      <input type="text" id="rua" name="rua" required><br><br>
+
+      <label for="bairro">Bairro:</label>
+      <input type="text" id="bairro" name="bairro" required><br><br>
+
+      <label for="cidade">Cidade:</label>
+      <input type="text" id="cidade" name="cidade" required><br><br>
+
+      <label for="estado">Estado:</label>
+      <input type="text" id="estado" name="estado" required><br><br>
+
+      <button type="submit" id="btnSalvar" disabled>Salvar</button>
+    </form>
+  </div> <!-- Fim do wrapper -->
+
+  <!-- Script carregado no final do body para garantir que o DOM já exista -->
+  <script src="scripts.js"></script>
+</body>
+</html>

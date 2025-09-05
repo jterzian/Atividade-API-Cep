@@ -1,0 +1,238 @@
+/* ... seu CSS existente ... */
+
+/* Ajuste para o wrapper principal */
+.main-content-wrapper {
+  display: flex; /* Agora este wrapper é um container flex */
+  align-items: center; /* Alinha verticalmente os itens (h1 e form) */
+  justify-content: center; /* Centraliza horizontalmente (se o espaço permitir) */
+  gap: 80px; /* Espaço entre o h1 e o formulário */
+  max-width: 1000px; /* Um max-width para o conteúdo total */
+  width: 90%;
+  padding: 20px;
+  flex-wrap: wrap; /* Permite quebrar linha em telas menores */
+}
+
+/* Ajustes para o h1 dentro do wrapper */
+.main-content-wrapper h1 {
+  text-align: left; /* Alinha o texto do h1 à esquerda */
+  margin-bottom: 0; /* Remove margin-bottom que não será mais necessário */
+  flex-basis: 350px; /* Dá uma base para o h1 ocupar, permitindo que o form fique ao lado */
+  /* ou max-width: 350px; */
+}
+
+/* Ajustes para o formulário dentro do wrapper */
+.main-content-wrapper form {
+    margin-bottom: 0; /* Remove margens que podem afetar o alinhamento flex */
+}
+
+/* Responsividade para o wrapper */
+@media (max-width: 768px) { /* Em telas menores, o h1 e o form ficam um abaixo do outro */
+  .main-content-wrapper {
+    flex-direction: column; /* Coloca os itens em coluna */
+    gap: 30px; /* Reduz o gap */
+  }
+
+  .main-content-wrapper h1 {
+    text-align: center; /* Centraliza o h1 novamente */
+    margin-bottom: 20px; /* Adiciona um pouco de margem abaixo do h1 */
+  }
+}
+
+/* ... o restante do seu CSS ... */
+
+
+/* Variáveis CSS para cores e fontes - Facilita a manutenção */
+:root {
+  --primary-color: #4CAF50; /* Verde principal */
+  --secondary-color: #43A047; /* Verde escuro */
+  --light-bg-color: #e0f7fa; /* Azul claro para gradiente */
+  --dark-bg-color: #e8f5e9; /* Verde claro para gradiente */
+  --text-color: #333;
+  --label-color: #555;
+  --input-border-color: #ccc;
+  --input-bg-color: #fafafa;
+  --error-color: #e74c3c;
+  --white-color: #ffffff;
+
+  --font-family: 'Poppins', sans-serif;
+  --border-radius: 12px;
+  --transition-speed: 0.3s;
+}
+
+/* Global */
+body {
+  background: linear-gradient(135deg, var(--light-bg-color), var(--dark-bg-color));
+  font-family: var(--font-family);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-color); /* Definindo cor de texto global */
+  line-height: 1.6; /* Melhorar legibilidade */
+}
+
+/* Container principal (opcional, para centralizar h1 e form) */
+.container {
+  max-width: 520px; /* Largura máxima para o conteúdo */
+  width: 90%; /* Ajuste para responsividade */
+  padding: 20px;
+  box-sizing: border-box; /* Inclui padding na largura */
+}
+
+/* Título */
+h1 {
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: 40px;
+  font-size: clamp(1.8rem, 4vw, 2.2rem); /* Font-size responsivo com clamp */
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Formulário */
+form {
+  background: var(--white-color);
+  padding: 40px 50px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 480px; /* Manter a largura máxima do formulário */
+  box-sizing: border-box; /* Incluir padding na largura */
+  transition: all var(--transition-speed) ease;
+}
+
+form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Labels */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--label-color);
+  letter-spacing: 0.5px;
+}
+
+/* Inputs */
+input[type="text"], /* Especificar tipos para mais controle */
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 25px;
+  border-radius: var(--border-radius);
+  border: 1.8px solid var(--input-border-color);
+  font-size: 1rem;
+  transition: all var(--transition-speed) ease;
+  background-color: var(--input-bg-color);
+  box-sizing: border-box; /* Garante que padding não estoure a largura */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 15px hsla(122, 39%, 49%, 0.3); /* Usando HSL para melhor controle da cor com transparência */
+  outline: none;
+  transform: translateY(-2px);
+}
+
+/* Mensagem de erro */
+.erro {
+  color: var(--error-color);
+  font-size: 0.9rem;
+  margin-top: -18px;
+  margin-bottom: 18px;
+  display: block;
+  font-weight: 500;
+  opacity: 0;
+  animation: fadeIn 0.4s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Botão */
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--border-radius);
+  border: none;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: var(--white-color);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  -webkit-appearance: none; /* Resetar estilo padrão em alguns browsers */
+  -moz-appearance: none;
+  appearance: none;
+}
+
+button:hover:enabled {
+  background: linear-gradient(135deg, var(--secondary-color), #388E3C);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7; /* Adicionado para indicar estado desabilitado */
+}
+
+/* Responsividade */
+@media (max-width: 520px) {
+  form {
+    padding: 30px 25px;
+  }
+
+  /* O h1 já é responsivo com clamp, mas você pode ajustar se quiser um controle mais fino aqui */
+  /* h1 {
+    font-size: 1.8rem;
+  } */
+
+  input,
+  button {
+    font-size: 0.95rem; /* Leve ajuste para telas menores */
+  }
+}
+
+/* Pequenas melhorias para acessibilidade e usabilidade */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-speed) ease;
+}
+
+a:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* Opcional: Estilo para um footer simples, se houver */
+footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+/* Opcional: Adicionar um pequeno reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
